@@ -403,18 +403,18 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // [중요] 기존 Firebase 프로젝트 설정값을 아래 객체에 붙여넣으세요.
+    // [수정 완료] Firebase 프로젝트 설정값
     // =========================================================================
-const firebaseConfig = {
-  apiKey: "AIzaSyDMQJnSwF09W-qKcHGFqzr3fNoQSQN-cq8",
-  authDomain: "seat-f3944.firebaseapp.com",
-  databaseURL: "https://seat-f3944-default-rtdb.firebaseio.com",
-  projectId: "seat-f3944",
-  storageBucket: "seat-f3944.firebasestorage.app",
-  messagingSenderId: "288606604988",
-  appId: "1:288606604988:web:4a9d7697a58bca7e814ab9",
-  measurementId: "G-ZQV1DV07D7"
-};
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDMQJnSwF09W-qKcHGFqzr3fNoQSQN-cq8",
+      authDomain: "seat-f3944.firebaseapp.com",
+      databaseURL: "https://seat-f3944-default-rtdb.firebaseio.com",
+      projectId: "seat-f3944",
+      storageBucket: "seat-f3944.firebasestorage.app",
+      messagingSenderId: "288606604988",
+      appId: "1:288606604988:web:4a9d7697a58bca7e814ab9",
+      measurementId: "G-ZQV1DV07D7"
+    };
 
     const isFirebaseConfigured = Boolean(CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId);
     let firebaseApp = null;
@@ -770,7 +770,6 @@ const firebaseConfig = {
       try {
         const snap = await getDoc(roomRef);
         if (!snap.exists()) {
-          // 새 방 코드라면 현재 화면의 목록/슬롯 상태를 초깃값으로 업로드
           await setDoc(roomRef, buildSerializablePayload());
           if (!isAutoReconnect) {
             showToast(`새 방 코드 [${cleanCode}]가 생성되어 동기화되었습니다!`, 'success');
